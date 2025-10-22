@@ -1,0 +1,10 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<h2>Publisher: {{ publisher.name }}</h2>
+<p>{{ publisher.description }}</p>
+<h3>Articles</h3>
+<ul>
+{% for a in articles %}<li>{{ a.title }}</li>{% empty %}<li>No articles</li>{% endfor %}
+</ul>
+{% endblock %}

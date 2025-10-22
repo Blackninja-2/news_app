@@ -1,0 +1,9 @@
+{
+  "added_crud": [
+    "Articles CRUD",
+    "Newsletters CRUD",
+    "Publisher List"
+  ],
+  "templates_added": true,
+  "role_enforced": "Journalists only for CRUD"
+}

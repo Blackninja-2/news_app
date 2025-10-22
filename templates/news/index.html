@@ -1,0 +1,14 @@
+
+{% extends 'news/base.html' %}
+{% block title %}Home | News Portal{% endblock %}
+{% block content %}
+<h1>Welcome to the News Portal</h1>
+<p>Select an action below to get started:</p>
+<div class="card-container">
+    <div class="card"><i class="fa-solid fa-plus"></i><br><a href="{% url 'add_news' %}">Add News</a></div>
+    <div class="card"><i class="fa-solid fa-list"></i><br><a href="{% url 'view_news' %}">View News</a></div>
+    <div class="card"><i class="fa-solid fa-pen-to-square"></i><br><a href="{% url 'edit_news' %}">Edit News</a></div>
+    <div class="card"><i class="fa-solid fa-folder-open"></i><br><a href="{% url 'categories' %}">Categories</a></div>
+    <div class="card"><i class="fa-solid fa-magnifying-glass"></i><br><a href="{% url 'search_news' %}">Search</a></div>
+</div>
+{% endblock %}

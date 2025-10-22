@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title }} - News{% endblock %}
+
+{% block content %}
+<div class="article-detail">
+  <h1>{{ article.title }}</h1>
+  <p>By {{ article.author.get_full_name|default:article.author.username }} | Published on {{ article.created_at|date:"F j, Y, g:i a" }}</p>
+  {% if article.image %}
+    <img src="{{ article.image.url }}" class="img-fluid mb-3" alt="{{ article.title }}">
+  {% endif %}
+  <div class="article-content">
+    {{ article.content|linebreaks }}
+  </div>
+  <a href="{% url 'home' %}" class="btn btn-secondary mt-3">Back to Home</a>
+</div>
+{% endblock %}

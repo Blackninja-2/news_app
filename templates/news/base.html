@@ -1,0 +1,39 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}News Portal{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'news/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <h2>🗞️ News Portal</h2>
+        <button class="toggle-btn" onclick="toggleSidebar()">☰</button>
+    </div>
+    <ul class="sidebar-menu">
+        <li><a href="{% url 'index' %}"><i class="fa-solid fa-house"></i> Home</a></li>
+        <li><a href="{% url 'add_news' %}"><i class="fa-solid fa-plus"></i> Add News</a></li>
+        <li><a href="{% url 'view_news' %}"><i class="fa-solid fa-list"></i> View News</a></li>
+        <li><a href="{% url 'edit_news' %}"><i class="fa-solid fa-pen-to-square"></i> Edit News</a></li>
+        <li><a href="{% url 'categories' %}"><i class="fa-solid fa-folder-open"></i> Categories</a></li>
+        <li><a href="{% url 'search_news' %}"><i class="fa-solid fa-magnifying-glass"></i> Search</a></li>
+    </ul>
+</div>
+
+<div class="main-content" id="main-content">
+    {% block content %}{% endblock %}
+</div>
+
+<script>
+function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('collapsed');
+    document.getElementById('main-content').classList.toggle('expanded');
+}
+</script>
+</body>
+</html>

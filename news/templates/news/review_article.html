@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Review: {{ article.title }}</h1>
+<p>{{ article.content }}</p>
+{% if not article.approved %}
+<form method="post">{% csrf_token %}<button type="submit">Approve</button></form>
+{% else %}
+<p>Already approved by {{ article.approved_by }}</p>
+{% endif %}
+{% endblock %}

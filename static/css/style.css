@@ -1,0 +1,9 @@
+body { padding-bottom: 40px; } .footer { margin-top: 30px; }
+
+/* Highlight current page link */
+.active-link {
+    background-color: #007bff;
+    color: white !important;
+    font-weight: bold;
+    border-radius: 5px;
+}
